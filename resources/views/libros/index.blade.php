@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous">
 </head>
 <body>
 
@@ -58,23 +60,24 @@
                     <th scope="col">Autor</th>
                     <th scope="col">Género</th>
                     <th scope="col">Año</th>
-                    <th scope="col"> 
-                    </th>               
                 </tr>
             </thead>
             <tbody>
-                @foreach ($libros as $libro)                   
+                @foreach ($libros as $libro)       
+                
+
+
                     <tr>
-                        <th></th>
+                        <th>
+                            <a href="/libro/show/{{ $libro->id }}" class="btn btn-primary"><i class="bi bi-search"></i></a>
+                            <a href="/libro/edit/{{ $libro->id }}" class="btn btn-success"><i class="bi bi-pencil-square"></i></a>
+                            <a href="/libro/destroy/{{ $libro->id }}"  class="btn btn-danger"><i class="bi bi-trash"></i></a>
+
+                        </th>
                         <td>{{ $libro->titulo }}</td>
                         <td>{{ $libro->autor }}</td>
-                        <td>{{ $libro->genero }}</td>
+                        <td>{{ $cods_genero[$libro->genero] }}</td>
                         <td>{{ $libro->anho }}</td>
-                        <td> 
-                            <a class="btn btn-warning" href="{{ route('libro.modi') }}" ><i class="bi bi-pencil-square"></i></a>
-                            <a class="btn btn-success"     href="{{ route('libro.cons') }}" ><i class="bi bi-search"></i></a>
-                            <a class="btn btn-danger"   href="{{ route('libro.baja') }}" ><i class="bi bi-trash"></i></a>
-                        </td>
                     </tr>
                 @endforeach
 
@@ -83,7 +86,9 @@
             </tbody>
         </table>
 
-        <a class="btn btn-primary"      href="{{ route('libro.create') }}">Nuevo Libro</a>
+        <a class="btn btn-primary" href="{{ route('libro.create') }}">Nuevo Libro</a>
+
+    
 
     </div>
 </body>

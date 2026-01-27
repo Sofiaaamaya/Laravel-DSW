@@ -49,7 +49,7 @@ Route::get('/procesar-datos', [Datos::class, 'procesar']);
 
 
 Route::get('/usuario', [UsuarioController::class, 'index']);
-//Route::get('/usuario/{id}', [UsuarioController::class, 'cons'])->name('usuario.cons');
+//Route::get('/usuario/{id}', [UsuarioController::class, 'show'])->name('usuario.show');
 
 
 Route::get('/usuario/store', [UsuarioController::class, 'store'])->name('usuario.store');
@@ -57,32 +57,14 @@ Route::get('/usuario/store', [UsuarioController::class, 'store'])->name('usuario
 
 
 Route::get('/libro', [LibroController::class, 'index'])->name('libro.index');
+Route::get('/libro/create', [LibroController::class, 'create'])->name('libro.create');
+Route::post('/libro/create', [LibroController::class, 'create'])->name('libro.create');
+
+Route::get('/libro/edit/{i}', [LibroController::class, 'edit'])->name('libro.edit');
+Route::post('/libro/edit', [LibroController::class, 'edit'])->name('libro.edit');
+
+Route::get('/libro/show/{i}', [LibroController::class, 'show'])->name('libro.show');
 
 
-Route::get('/libro/alta', [LibroController::class, 'create'])->name('libro.create');
-Route::post('/libro/alta', [LibroController::class, 'create'])->name('libro.create');
-
-/*
-Route::get('/libro/modi/{id}', [LibroController::class, 'modi'])->name('libro.modi');
-Route::post('/libro/modi/{id}', [LibroController::class, 'modi'])->name('libro.modi');
-
-
-Route::get('/libro/baja/{id}', [LibroController::class, 'baja'])->name('libro.baja');
-Route::post('/libro/baja/{id}', [LibroController::class, 'baja'])->name('libro.baja');
-
-
-Route::get('/libro/cons/{id}', [LibroController::class, 'cons'])->name('libro.cons');
-Route::post('/libro/cons/{id}', [LibroController::class, 'cons'])->name('libro.cons');
-*/
-
-
-Route::get('/libro/modi/', [LibroController::class, 'modi'])->name('libro.modi');
-Route::post('/libro/modi/', [LibroController::class, 'modi'])->name('libro.modi');
-
-
-Route::get('/libro/baja/', [LibroController::class, 'baja'])->name('libro.baja');
-Route::post('/libro/baja/', [LibroController::class, 'baja'])->name('libro.baja');
-
-
-Route::get('/libro/cons/', [LibroController::class, 'cons'])->name('libro.cons');
-Route::post('/libro/cons/', [LibroController::class, 'cons'])->name('libro.cons');
+Route::get('/libro/destroy/{i}', [LibroController::class, 'destroy'])->name('libro.destroy');
+Route::post('/libro/destroy/{i}', [LibroController::class, 'destroy'])->name('libro.destroy');
