@@ -56,6 +56,7 @@ class LibroController extends Controller
         return view('libros.create',['datos' => $data,'libro' => $libro,'cods_genero' => Libro::$cods_genero, 'disabled' => '','oper' => 'create']);
     }
 
+
     /**
      * Store a newly created resource in storage.
      */
